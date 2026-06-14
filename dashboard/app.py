@@ -7,7 +7,10 @@ st.set_page_config(page_title="Smart Waste Dashboard", layout="wide")
 st.title("Smart Waste Management Dashboard")
 
 # Load data
-df = pd.read_csv("data/bin_log.csv")
+df = pd.read_csv("data/multi_bin_log.csv")
+
+selected_bin = st.selectbox("Select Bin ID", sorted(df["BinID"].unique()))
+df = df[df["BinID"] == selected_bin]
 
 # Convert status/alert codes
 status_map = {0: "EMPTY", 1: "MEDIUM", 2: "FULL"}
