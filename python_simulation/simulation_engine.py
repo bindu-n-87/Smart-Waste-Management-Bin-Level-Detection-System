@@ -6,6 +6,8 @@ from datetime import datetime
 
 from python_simulation.alert_engine import get_alert_level, trigger_actions
 
+from python_simulation.cloud_uploader import upload_to_cloud
+
 def run_simulation():
     print("Starting Smart Waste Simulation...\n")
 
@@ -23,6 +25,8 @@ def run_simulation():
         alert = get_alert_level(fill)
         action = trigger_actions(alert)
 
+        upload_status = upload_to_cloud(distance, fill, status, alert)
+
         print(f"""
         Distance: {distance} cm
         Fill: {fill}%
@@ -30,6 +34,8 @@ def run_simulation():
         Alert: {alert}
         Action: {action}
         """)
+
+        print("Cloud Upload Status:", upload_status)
 
         log_data(file_path, [
             datetime.now(),
@@ -39,4 +45,4 @@ def run_simulation():
             alert
         ])
 
-        time.sleep(2)
+        time.sleep(15)
