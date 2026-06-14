@@ -1,0 +1,18 @@
+# virtual environment
+venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# logs & data
+data/*.csv
+outputs/
+reports/*.pdf
+
+# system files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
