@@ -7,8 +7,8 @@ def calculate_fill(distance):
 
 def get_status(fill):
     if fill < 50:
-        return "EMPTY"
+        return 0   # EMPTY
     elif fill < 80:
-        return "MEDIUM"
+        return 1   # MEDIUM
     else:
-        return "FULL"
+        return 2   # FULL
