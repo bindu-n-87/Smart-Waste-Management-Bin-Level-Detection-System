@@ -4,6 +4,8 @@ from python_simulation.logic_engine import calculate_fill, get_status
 from python_simulation.data_logger import log_data
 from datetime import datetime
 
+from python_simulation.alert_engine import get_alert_level, trigger_actions
+
 def run_simulation():
     print("Starting Smart Waste Simulation...\n")
 
@@ -11,20 +13,30 @@ def run_simulation():
 
     # create header once
     with open(file_path, "w") as f:
-        f.write("Time,Distance,Fill%,Status\n")
+        f.write("Time,Distance,Fill%,Status,Alert\n")
 
     while True:
         distance = get_distance()
         fill = calculate_fill(distance)
         status = get_status(fill)
 
-        print(f"Distance: {distance} cm | Fill: {fill}% | Status: {status}")
+        alert = get_alert_level(fill)
+        action = trigger_actions(alert)
+
+        print(f"""
+        Distance: {distance} cm
+        Fill: {fill}%
+        Status: {status}
+        Alert: {alert}
+        Action: {action}
+        """)
 
         log_data(file_path, [
             datetime.now(),
             distance,
             fill,
-            status
+            status,
+            alert
         ])
 
         time.sleep(2)
