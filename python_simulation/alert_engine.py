@@ -4,11 +4,11 @@ def get_alert_level(fill_percent):
     """
 
     if fill_percent < 50:
-        return "NORMAL"
+        return 0   # NORMAL
     elif fill_percent < 80:
-        return "WARNING"
+        return 1   # WARNING
     else:
-        return "CRITICAL"
+        return 2   # CRITICAL
     
 def trigger_actions(alert_level):
     """
