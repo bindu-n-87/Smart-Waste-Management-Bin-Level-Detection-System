@@ -8,6 +8,10 @@ from python_simulation.alert_engine import get_alert_level, trigger_actions
 
 from python_simulation.cloud_uploader import upload_to_cloud
 
+from python_simulation.analytics_engine import load_data, generate_summary
+from python_simulation.report_generator import generate_pdf_report
+from python_simulation.analytics_engine import generate_graph
+
 def run_simulation():
     print("Starting Smart Waste Simulation...\n")
 
@@ -45,4 +49,12 @@ def run_simulation():
             alert
         ])
 
-        time.sleep(15)
+        time.sleep(5)
+
+df = load_data()
+summary = generate_summary(df)
+
+generate_graph(df)
+generate_pdf_report(summary)
+
+print("Report + Graph generated successfully!")
